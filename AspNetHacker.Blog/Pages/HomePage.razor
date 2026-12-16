@@ -28,6 +28,23 @@
   }
 </ul>
 
+@if (Page.PageNumber == 1)
+{
+  <p>&nbsp;</p>
+  <h2>Older posts</h2>
+  <ul class="postArchive">
+    @foreach (var post in Data.Posts.Skip(Page.Items.Count).Take(10))
+    {
+      <li>
+        <span class="olderpostdate">@post.Date.ToString("dd MMM yyyy")</span>
+        <a class="postlink" href="@Links.To(post)">@post.Title</a>
+      </li>
+    }
+  </ul>
+  <p>&nbsp;</p>
+  <h3><a href="@(Links.To<ArchivePage>())">Visit the blog archive to view some more older posts</a></h3>
+}
+
 @if (Page.TotalPages > 1)
 {
   <p class="pager">

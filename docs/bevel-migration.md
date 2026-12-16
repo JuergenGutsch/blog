@@ -183,6 +183,21 @@ Deviations from the plan:
 
 Not done yet: the old home page's "Older posts" list, post tag styling, visual comparison in a browser, the Kudu test on Azure, and converting and committing all posts.
 
+## 11. Cutover status
+
+Done on this branch:
+
+- All 190 posts are converted into `AspNetHacker.Blog/Data/Posts` (the converter is removed, and it stays available in git history, commit `7d0ff51`). The static pages are in `Data/Pages`.
+- `css`, `js`, `img`, `fonts`, the favicons and the manifest were moved into `wwwroot` with `git mv`. The prototype missed `fonts/`, so the preview had used a fallback font until this step.
+- The old home page's "Older posts" list is ported.
+- Removed: all Pretzel content and layouts, the Pretzel binaries and DLLs, `Shim.*` (it only ran Pretzel as a post-build step), `bake.bat`, `taste.bat`, `_source/_site/dummy.txt` and `_cert/`.
+- One pre-existing broken link is fixed (`move-libraries-to-net-core` pointed at `/2015/11/17/...` instead of `/2015/11/19/...`).
+- Re-checked on the full site: every post URL exists, 12,575 internal links with 0 broken.
+
+**Before releasing to master:** the Azure deployment has no build step for the new project. Pretzel was run by `Shim.csproj` (`AfterBuild`), and `Shim.sln` pointed the website at `_source/_site`. Both are gone. The Kudu test (section 7) has to be done first.
+
+Left over locally, not in git: `_source/_drafts` (git-ignored, one 2030 sample draft) and the old Pretzel bake in `_source/_site`. Delete `_source` when you no longer need them.
+
 ## 9. Definition of done
 
 - Every old URL in the Pretzel build resolves in the new build (or has an explicit redirect), shown by a diff.
