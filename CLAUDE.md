@@ -27,6 +27,7 @@ There are no tests or linters. A successful export is the check: Bevel fails the
 - `Pages/` holds the Razor pages, `Components/` the layouts and shared pieces (`SiteShell` is the full HTML shell with header, footer and scripts).
 - Google Analytics is configured by `analyticsId` in `Data/Site/site.yaml` (a `G-…` or the old `UA-…` ID; empty means no tracking code). It runs in consent mode, so analytics storage is granted only after a visitor accepts in the cookie bar.
 - `wwwroot/` holds the CSS, JS, images, fonts and favicons, copied to the site root as-is.
+- Font Awesome Free lives in `wwwroot/css/fontawesome-<version>/` (CSS and woff2 webfonts only). The version is in the folder name on purpose, so browsers never mix a cached old font file with a new stylesheet. To upgrade, add the new folder, update the link in `Components/SiteShell.razor` and remove the old folder.
 
 ### Fonts and CSS match the old site
 
