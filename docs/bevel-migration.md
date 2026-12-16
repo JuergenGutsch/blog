@@ -179,7 +179,7 @@ Deviations from the plan:
 - Static pages (about, privacy, sponsors) are a second record type, `SitePage`, in `Data/Pages/`, served at `/{Slug}.html`.
 - The Google+ share link is dropped, because the service no longer exists.
 - Assets (`css`, `js`, `img`, favicons) are copied into `wwwroot` locally and git-ignored for the prototype, to keep 50 MB of duplicates out of the PR. At cutover they are moved with `git mv`.
-- The old layout loaded Google `gtag` with a Universal Analytics ID (`UA-...`), which Google has shut down. It is replaced by GA4 (`analyticsId` in `Data/Site/site.yaml`) in consent mode: analytics storage is denied until the visitor accepts in the cookie bar. Before the first release, set the GA4 measurement ID.
+- The old layout loaded Google `gtag` with a Universal Analytics ID (`UA-...`), which Google has shut down. It is replaced by GA4 (`analyticsId` in `Data/Site/site.yaml`) in consent mode: analytics storage is denied until the visitor accepts in the cookie bar. The ID is currently the old `UA-390207-7` from the previous site. Replace it with the GA4 measurement ID when you have it.
 
 Not done yet: the old home page's "Older posts" list, post tag styling, visual comparison in a browser, the Kudu test on Azure, and converting and committing all posts.
 

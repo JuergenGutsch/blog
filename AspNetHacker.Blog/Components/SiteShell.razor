@@ -122,7 +122,7 @@ private string AnalyticsScript
   get
   {
     var id = Data.Site.AnalyticsId;
-    if (string.IsNullOrWhiteSpace(id) || !System.Text.RegularExpressions.Regex.IsMatch(id, "^G-[A-Z0-9]+$"))
+    if (string.IsNullOrWhiteSpace(id) || !System.Text.RegularExpressions.Regex.IsMatch(id, @"^(G-[A-Z0-9]+|UA-\d+-\d+)$"))
       return "";
     return $$"""
       <script async src="https://www.googletagmanager.com/gtag/js?id={{id}}"></script>
