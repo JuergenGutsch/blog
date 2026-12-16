@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Bevel" Version="0.13.1" />
+    <PackageReference Include="Bevel.Markdown" Version="0.13.1" />
+    <PackageReference Include="Bevel.Feeds" Version="0.13.1" />
+  </ItemGroup>
+
+</Project>

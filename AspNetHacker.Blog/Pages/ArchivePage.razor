@@ -1,0 +1,22 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head"><title>Blog archive</title></SectionContent>
+
+<h1>Blog archive</h1>
+@foreach (var year in Data.Posts.GroupBy(p => p.Date.Year).OrderByDescending(g => g.Key))
+{
+  <h2>@year.Key</h2>
+  <ul class="postArchive">
+    @foreach (var post in year)
+    {
+      <li>
+        <span class="olderpostdate">@post.Date.ToString("dd MMM yyyy")</span>
+        <a class="postlink" href="@Links.To(post)">@post.Title</a>
+      </li>
+    }
+  </ul>
+}
+
+<article><footer><ArticleFooter/></footer></article>

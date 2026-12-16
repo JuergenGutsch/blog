@@ -1,0 +1,6 @@
+bin/
+obj/
+
+# Static export (dotnet run -c Release -- --bevel-build dist)
+dist/
+.bevel-output.json
