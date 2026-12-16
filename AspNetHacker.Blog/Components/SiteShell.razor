@@ -26,6 +26,7 @@
   <meta name="twitter:site" content="@@sharpcms"/>
   <meta name="specificfeeds-verification-code" content="lpMu3RWdRUYdULk0rwP9"/>
   <SectionOutlet SectionName="head"/>
+  @((MarkupString)AnalyticsScript)
   <script src="/js/jquery.min.js"></script>
   <script>
     var pp_accepted = false;
@@ -42,6 +43,7 @@
           },
         });
         pp_accepted = $.cookieBar('cookies');
+        if (pp_accepted && window.gtag) { gtag('consent', 'update', { analytics_storage: 'granted' }); }
       });
     }
   </script>
@@ -110,6 +112,28 @@
 
 @code {
 [Parameter] public bool Home { get; set; }
+
+// Google Analytics 4 with consent mode: analytics storage stays denied until the visitor accepts in the cookie bar
+// (the script below the cookie bar init grants it). Nothing is rendered without a valid measurement ID.
+private string AnalyticsScript
+{
+  get
+  {
+    var id = Data.Site.AnalyticsId;
+    if (string.IsNullOrWhiteSpace(id) || !System.Text.RegularExpressions.Regex.IsMatch(id, "^G-[A-Z0-9]+$"))
+      return "";
+    return $$"""
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{id}}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        gtag('js', new Date());
+        gtag('config', '{{id}}', { anonymize_ip: true });
+      </script>
+      """;
+  }
+}
 [Parameter] public RenderFragment? ChildContent { get; set; }
 
 private static readonly (string, string)[] Friends =

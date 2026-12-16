@@ -25,6 +25,7 @@ There are no tests or linters. A successful export is the check: Bevel fails the
 - `Data/Pages/*.md` holds the static pages (about, privacy, sponsors), served at `/{slug}.html` through the `SitePage` record.
 - `Program.cs` declares all routes (`MapStatic`, `MapStaticPaged`), the RSS/Atom feeds and the sitemap.
 - `Pages/` holds the Razor pages, `Components/` the layouts and shared pieces (`SiteShell` is the full HTML shell with header, footer and scripts).
+- Google Analytics 4 is configured by `analyticsId` in `Data/Site/site.yaml` (empty means no tracking code). It runs in consent mode, so analytics storage is granted only after a visitor accepts in the cookie bar.
 - `wwwroot/` holds the CSS, JS, images, fonts and favicons, copied to the site root as-is.
 
 ### URLs are a compatibility contract

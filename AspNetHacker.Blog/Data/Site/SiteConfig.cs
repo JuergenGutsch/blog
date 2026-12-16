@@ -4,4 +4,5 @@ namespace AspNetHacker.Blog.Data;
 public sealed record SiteConfig(
     string Title,
     string Description,
-    string Copyright);
+    string Copyright,
+    string AnalyticsId = "");

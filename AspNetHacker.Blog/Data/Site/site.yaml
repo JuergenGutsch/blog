@@ -1,3 +1,5 @@
 title: "ASP.NET Hacker"
 description: "Personal blog about web development based on .NET and .NET Core"
 copyright: "Jürgen Gutsch"
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to render no tracking code.
+analyticsId: ""
