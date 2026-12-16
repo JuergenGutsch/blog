@@ -13,7 +13,7 @@ tags:
 - Agents
 - Orchestration
 ---
-Back in [my last post](/2021/02/22/aspnetcore6-01.html), I walked through a planner/specialist pattern for LLM tool-calling in .NET, and I ended it with a short list of the things that make the clean version of that pattern harder in practice: ambiguous results, timeouts, non-determinism. I said I'd come back to those with real solutions instead of just naming them. This post is that follow-through - a field guide to where these systems actually break, and what I do about each one.
+Back in [my last post](/2026/07/15/ai-planner-orchestrator-pattern.html), I walked through a planner/specialist pattern for LLM tool-calling in .NET, and I ended it with a short list of the things that make the clean version of that pattern harder in practice: ambiguous results, timeouts, non-determinism. I said I'd come back to those with real solutions instead of just naming them. This post is that follow-through - a field guide to where these systems actually break, and what I do about each one.
 
 ### About the problem
 
