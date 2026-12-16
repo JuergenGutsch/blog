@@ -6,8 +6,8 @@ author: "Jürgen Gutsch"
 comments: true
 image: "/img/cardlogo-dark.png"
 tags:
-- off-topic
-- community
+- Off topic
+- Community
 ---
 This post really is off-topic. 
 

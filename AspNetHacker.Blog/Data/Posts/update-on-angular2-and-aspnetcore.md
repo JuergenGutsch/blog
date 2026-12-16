@@ -6,7 +6,7 @@ author: "Jürgen Gutsch"
 comments: true
 image: "/img/cardlogo-dark.png"
 tags:
-- ASp.NET Core
+- ASP.NET Core
 - Angular2
 - TypeScript
 ---

@@ -8,7 +8,7 @@ image: "/img/cardlogo-dark.png"
 tags:
 - .NET Core
 - Unit Tests
-- Xunit
+- XUnit
 ---
 DNX libraries are a bit special, there is no project file which handles references. There is no intuitive way to reference libraries and the result of a DNX library is a NuGet package.
 

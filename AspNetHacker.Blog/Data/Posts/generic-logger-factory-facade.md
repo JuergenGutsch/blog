@@ -6,7 +6,7 @@ author: "Jürgen Gutsch"
 comments: true
 image: "/img/cardlogo-dark.png"
 tags:
-- dependency injection
+- Dependency Injection
 - Unit Test
 - Ninject
 - Logging
