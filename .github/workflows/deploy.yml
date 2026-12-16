@@ -4,7 +4,7 @@ name: Deploy blog
 # A failed build stops here, so the live site keeps serving the previous version.
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

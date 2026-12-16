@@ -194,7 +194,7 @@ Done on this branch:
 - One pre-existing broken link is fixed (`move-libraries-to-net-core` pointed at `/2015/11/17/...` instead of `/2015/11/19/...`).
 - Re-checked on the full site: every post URL exists, 12,575 internal links with 0 broken.
 
-**Deployment:** decided against Kudu. Pretzel was run by `Shim.csproj` (`AfterBuild`), and `Shim.sln` pointed the website at `_source/_site`. Both are gone. `.github/workflows/deploy.yml` now builds on push to `master` and deploys the static output (Option B in section 7), with `wwwroot/web.config` for IIS. Before the first release: add the secret `AZURE_WEBAPP_PUBLISH_PROFILE`, disable the Deployment Center GitHub sync in Azure, and try the first deploy on a staging slot.
+**Deployment:** decided against Kudu. Pretzel was run by `Shim.csproj` (`AfterBuild`), and `Shim.sln` pointed the website at `_source/_site`. Both are gone. `.github/workflows/deploy.yml` now builds on push to `main` and deploys the static output (Option B in section 7), with `wwwroot/web.config` for IIS. Before the first release: add the secret `AZURE_WEBAPP_PUBLISH_PROFILE`, disable the Deployment Center GitHub sync in Azure, and try the first deploy on a staging slot.
 
 `_source/` is gone. The local, git-ignored `_drafts/` folder (new-post template and work in progress) now lives in the repo root.
 

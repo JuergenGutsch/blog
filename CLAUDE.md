@@ -62,8 +62,8 @@ tags:
 
 ## Git workflow
 
-`master` is the main branch. Work happens on `feature/<topic>` branches that are merged into `master` through pull requests. The git-flow CLI is no longer used, so there are no release branches, and `develop` is stale: it has not been updated since the PRs started going straight to `master`. Pushing to `master` deploys the site (see Deployment). Commit messages are short and lowercase, for example "new post about AI planner" or "set tags".
+`main` is the main branch (renamed from `master`). Work happens on `feature/<topic>` branches that are merged into `main` through pull requests. The git-flow CLI is no longer used: there is no `develop` and there are no release branches. Pushing to `main` deploys the site (see Deployment). Commit messages are short and lowercase, for example "new post about AI planner" or "set tags".
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site on every push to `master` (and on manual dispatch) and deploys `AspNetHacker.Blog/dist` to the Azure Windows App Service `aspnethacker` with a publish profile stored in the repo secret `AZURE_WEBAPP_PUBLISH_PROFILE`. A failed build never reaches the deploy step. There is no PR build; run the export command above locally before merging. `wwwroot/web.config` holds the IIS settings (404 page, MIME types). `global.json` pins the SDK. The Azure Deployment Center GitHub sync must stay disabled, otherwise Kudu builds the repo as well. `*.PublishSettings` files are git-ignored; never commit them.
+`.github/workflows/deploy.yml` builds the site on every push to `main` (and on manual dispatch) and deploys `AspNetHacker.Blog/dist` to the Azure Windows App Service `aspnethacker` with a publish profile stored in the repo secret `AZURE_WEBAPP_PUBLISH_PROFILE`. A failed build never reaches the deploy step. There is no PR build; run the export command above locally before merging. `wwwroot/web.config` holds the IIS settings (404 page, MIME types). `global.json` pins the SDK. The Azure Deployment Center GitHub sync must stay disabled, otherwise Kudu builds the repo as well. `*.PublishSettings` files are git-ignored; never commit them.
