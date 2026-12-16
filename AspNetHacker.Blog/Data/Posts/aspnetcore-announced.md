@@ -6,7 +6,7 @@ author: "Jürgen Gutsch"
 comments: true
 image: "/img/cardlogo-dark.png"
 tags:
-- ASP.​NET Core
+- ASP.NET Core
 - .NET Core
 ---
 Finally we get .NET Core 1.0 RTM and ASP.​NET Core 1.0 RTM. Yesterday Microsoft announces the release of .NET Core 1.0 and ASP.​NET Core 1.0.

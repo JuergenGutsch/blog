@@ -8,7 +8,7 @@ image: "/img/cardlogo-dark.png"
 tags:
 - ASP.NET Core
 - React
-- Typescript
+- TypeScript
 - Visual Studio 2017
 ---
 In [the last post I wrote](/2018/01/29/trying-react.html) I had a first look into a plain, clean and lightweight React setup. I'm still impressed how easy the setup is and how fast the loading of a React app really is. Before trying to push this setup into a ASP.NET Core application, it would make sense to have a look into the ASP.NET Core React project.

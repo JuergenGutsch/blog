@@ -6,7 +6,7 @@ author: "Jürgen Gutsch"
 comments: true
 image: "/img/cardlogo-dark.png"
 tags:
-- ASP.​NET Core
+- ASP.NET Core
 - HTTP Headers
 - Cache
 ---

@@ -9,7 +9,7 @@ tags:
 - ASP.NET Core
 - .NET 6
 - Web API
-- minimal API
+- Minimal API
 
 ---
 This is the next part of the [ASP.NET Core on .NET 6 series](/2021/02/22/aspnetcore6-01.html). In this post, I'd like to have a look into minimal APIs.

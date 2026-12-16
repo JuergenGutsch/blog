@@ -8,7 +8,7 @@ image: "/img/cardlogo-dark.png"
 tags:
 - .NET 5
 - ASP.NET Core
-- DOcker
+- Docker
 - VSCode
 ---
 As mentioned [in the last post](/2021/01/16/remote-wsl.html) I want to write about remote working inside a docker container.  But at first, we should get an idea about why we should ever remote work inside a docker container.
