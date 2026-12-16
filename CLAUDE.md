@@ -62,7 +62,7 @@ tags:
 
 ## Git workflow
 
-Git-flow style branches. Work happens on `feature/<topic>` branches, which are merged into `develop`. Releases go through `release/x.y.z` branches into `master`, which is the main branch. Commit messages are short and lowercase, for example "new post about AI planner" or "set tags".
+`master` is the main branch. Work happens on `feature/<topic>` branches that are merged into `master` through pull requests. The git-flow CLI is no longer used, so there are no release branches, and `develop` is stale: it has not been updated since the PRs started going straight to `master`. Pushing to `master` deploys the site (see Deployment). Commit messages are short and lowercase, for example "new post about AI planner" or "set tags".
 
 ## Deployment
 
