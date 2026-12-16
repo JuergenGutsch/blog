@@ -158,6 +158,31 @@ Resolved in review:
 3. `_cert/` is not needed and was never used. It is deleted at cutover.
 4. The Azure site is a Windows App Service. The Kudu SDK check in R1 applies to Windows.
 
+## 10. Prototype results
+
+The prototype lives in `AspNetHacker.Blog/` (11 sample posts committed) with the converter in `tools/convert_posts.py`.
+All checks below were run against **all 190 posts** converted locally and compared with a Pretzel bake of the same source.
+
+| Check | Result |
+|---|---|
+| R2: tokenized `.html` route | Works. Repeating `{Date:...}` tokens is rejected by ASP.NET routing, so `Year`, `Month` and `Day` are computed properties on `BlogPost`. The output is `/2015/11/15/myfirstpost.html`, identical to Pretzel |
+| URL parity | All 190 post URLs plus `index`, `archive`, `about`, `privacy`, `sponsors`, `rss.xml` and `sitemap.xml` match. `atom.xml` is covered by `MapAtomFeed` (R6 resolved). Old `tag/*` pages are replaced by `/tags/<slug>` as agreed. Pretzel's `dummy.txt` is a build artifact, not content |
+| R3: Markdown rendering | Code block language classes are identical to Pretzel (Prism works unchanged). Body text matches at 1.0 for nearly all posts, and image counts match in all 190. The only difference is that Markdig turns bare URLs into links |
+| Internal links | 12,564 root-relative links and images checked in the output. One is broken, and it was already broken on the old site: `move-libraries-to-net-core` hard-codes `/2015/11/17/build-lightcore-with-appveyor.html` while the post is dated 2015-11-19 |
+| Build time | About 3.5 seconds for the full export |
+| R1: Kudu | `dotnet publish -c Release -p:BevelExportOnPublish=true` produces the complete static site in `<publish>/wwwroot`. Still to verify: that the Windows App Service build image has the .NET 10 SDK |
+| Front matter | Pretzel's YAML reader was lenient. Bevel's is strict (multi-line values failed the build). The converter re-emits `title`, `teaser`, `author` and `image` as single-line quoted strings |
+
+Deviations from the plan:
+
+- The converter is Python, not .NET or PowerShell. It is a one-off tool and the regex work is simpler there.
+- Static pages (about, privacy, sponsors) are a second record type, `SitePage`, in `Data/Pages/`, served at `/{Slug}.html`.
+- The Google+ share link is dropped, because the service no longer exists.
+- Assets (`css`, `js`, `img`, favicons) are copied into `wwwroot` locally and git-ignored for the prototype, to keep 50 MB of duplicates out of the PR. At cutover they are moved with `git mv`.
+- The old layout loads Google `gtag` with a Universal Analytics ID (`UA-...`). It is **not** ported yet. Universal Analytics has been shut down, so decide whether to replace it with a GA4 ID or drop it (the privacy page and cookie bar mention Google Analytics).
+
+Not done yet: the old home page's "Older posts" list, post tag styling, visual comparison in a browser, the Kudu test on Azure, and converting and committing all posts.
+
 ## 9. Definition of done
 
 - Every old URL in the Pretzel build resolves in the new build (or has an explicit redirect), shown by a diff.

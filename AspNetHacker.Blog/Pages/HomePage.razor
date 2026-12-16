@@ -1,0 +1,52 @@
+@layout HomeLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>@Data.Site.Title</title>
+  <meta property="og:title" content="@Data.Site.Title"/>
+  <meta property="og:description" content="@Data.Site.Description"/>
+</SectionContent>
+
+<ul class="posts">
+  @foreach (var (post, index) in Page.Items.Select((p, i) => (p, i)))
+  {
+    <li>
+      <div class="idea">
+        @if (index == 0 && Page.PageNumber == 1)
+        {
+          <h1><a href="@Links.To(post)">@post.Title</a></h1>
+        }
+        else
+        {
+          <h2><a class="postlink" href="@Links.To(post)">@post.Title</a></h2>
+        }
+        <p class="postdate">@post.Author - @post.Date.ToString("dd MMMM, yyyy")</p>
+        <p>@post.Teaser</p>
+      </div>
+    </li>
+  }
+</ul>
+
+@if (Page.TotalPages > 1)
+{
+  <p class="pager">
+    @if (Page.PreviousPage is { } previous)
+    {
+      <a rel="prev" href="@(Links.To<HomePage>(new { PageNumber = previous }))">&larr; Newer posts</a>
+    }
+    <span>Page @Page.PageNumber of @Page.TotalPages</span>
+    @if (Page.NextPage is { } next)
+    {
+      <a rel="next" href="@(Links.To<HomePage>(new { PageNumber = next }))">Older posts &rarr;</a>
+    }
+  </p>
+}
+
+<article>
+  <footer><ArticleFooter/></footer>
+</article>
+
+@code {
+[Parameter] [EditorRequired] public BevelPagedResult<BlogPost> Page { get; set; } = default!;
+}

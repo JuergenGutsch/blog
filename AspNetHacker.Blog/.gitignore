@@ -1,0 +1,20 @@
+bin/
+obj/
+
+# Static export (dotnet run -c Release -- --bevel-build dist)
+dist/
+.bevel-output.json
+
+# PROTOTYPE ONLY: copies of the Pretzel assets in ../_source. Remove these lines and `git mv` the
+# folders from _source at cutover.
+wwwroot/css/
+wwwroot/js/
+wwwroot/img/
+wwwroot/favicon*
+wwwroot/apple-touch-icon.png
+wwwroot/android-chrome-*
+wwwroot/mstile-*
+wwwroot/safari-pinned-tab.svg
+wwwroot/site.webmanifest
+wwwroot/browserconfig.xml
+wwwroot/ads.txt

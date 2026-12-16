@@ -1,0 +1,160 @@
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="/rss.xml" type="application/rss+xml" rel="alternate" title="Blog Feed"/>
+  <link href="/css/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+  <link href="/css/prism.css" rel="stylesheet" type="text/css"/>
+  <link href="/css/style.css" rel="stylesheet" type="text/css"/>
+  <link href="/css/jquery.cookiebar.css" rel="stylesheet" type="text/css"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"/>
+  <meta name="msapplication-TileColor" content="#da532c"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <meta property="og:site_name" content="ASP.NET Hacker"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="fb:app_id" content="126274111070499"/>
+  <meta property="article:author" content="https://www.facebook.com/juergen.gutsch"/>
+  <meta property="article:publisher" content="https://www.facebook.com/juergen.gutsch"/>
+  <meta name="twitter:site" content="@@sharpcms"/>
+  <meta name="specificfeeds-verification-code" content="lpMu3RWdRUYdULk0rwP9"/>
+  <SectionOutlet SectionName="head"/>
+  <script src="/js/jquery.min.js"></script>
+  <script>
+    var pp_accepted = false;
+    if ($) {
+      $(function () {
+        $.cookieBar({
+          acceptFunction: function (cookieValue) {
+            if (cookieValue != 'enabled' && cookieValue != 'pp_accepted') { window.location = window.location.href; }
+            pp_accepted = true;
+          },
+          declineFunction: function (cookieValue) {
+            if (cookieValue == 'enabled' || cookieValue == 'pp_accepted') { window.location = window.location.href; }
+            pp_accepted = false;
+          },
+        });
+        pp_accepted = $.cookieBar('cookies');
+      });
+    }
+  </script>
+</head>
+<body>
+<div id="container">
+  <div id="header">
+    @if (Home)
+    {
+      <object data="/img/logo.svg" type="image/svg+xml">
+        <img src="/img/logo-dark-home.png" style="width:100%; height:auto;" alt="ASP.NET Hacker"/>
+      </object>
+    }
+    else
+    {
+      <a href="/" id="home" title="Home"><img src="/img/logo-dark.png" alt="ASP.NET Hacker"/></a>
+    }
+    <div class="section">
+      <ul>
+        <li><a href="/">home</a></li>
+        <li><a href="@(Links.To<ArchivePage>())">archive</a></li>
+        <li><a href="@(Links.To<TagsPage>())">tags</a></li>
+        <li><a href="/about.html">about</a></li>
+        <li><a href="/privacy.html">privacy</a></li>
+        <li id="feedlink"><a href="/rss.xml"><span class="fa fa-rss">&nbsp;</span> feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div id="content">
+    @ChildContent
+  </div>
+  <div id="footer">
+    <div class="left">
+      <p>Friends blogs</p>
+      <ul>
+        @foreach (var (url, name) in Friends)
+        {
+          <li><a target="_blank" href="@url">@name</a></li>
+        }
+      </ul>
+    </div>
+    <div class="right">
+      <p>My favorite Books</p>
+      <ul>
+        @foreach (var (url, name) in Books)
+        {
+          <li><a target="_blank" href="@url">@name</a></li>
+        }
+      </ul>
+    </div>
+    <div class="clear"></div>
+    <div>
+      <ul class="social-icons">
+        @foreach (var (url, icon) in Social)
+        {
+          <li><a href="@url" target="_blank"><i class="@icon"></i></a></li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+<script src="/js/prism.js"></script>
+<script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+</body>
+</html>
+
+@code {
+[Parameter] public bool Home { get; set; }
+[Parameter] public RenderFragment? ChildContent { get; set; }
+
+private static readonly (string, string)[] Friends =
+[
+  ("https://devblogs.microsoft.com/aspnet/", "ASP.NET Blog"),
+  ("https://devblogs.microsoft.com/dotnet/", ".NET Blog"),
+  ("https://blogs.dotnetgerman.com/", "DotNetGerman Bloggers"),
+  ("https://weblogs.asp.net/scottgu/default.aspx", "ScottGu's Blog"),
+  ("https://blog.codeinside.eu/", "Robert Mühsig & Oliver Guhr"),
+  ("https://www.hanselman.com/blog/", "Scott Hanselman"),
+  ("https://weblog.west-wind.com/", "Rick Strahl's Web Log"),
+  ("https://odetocode.com/", "K. Scott Allen"),
+  ("https://davidfowl.com/", "David Fowler"),
+  ("https://damienbod.com/", "Damien Bowden"),
+  ("https://thomasbandt.com/", "Thomas goes .NET"),
+  ("https://www.norberteder.com/", "Norbert Eder"),
+  ("https://blog.ppedv.de/author/hannesp.aspx", "Hannes Preishuber"),
+  ("https://codetherapist.github.io/", "Code Therapist"),
+  ("https://www.stevejgordon.co.uk/", "Steve Gordon"),
+  ("https://andrewlock.net/", "Andrew Lock"),
+];
+
+private static readonly (string, string)[] Books =
+[
+  ("https://amzn.to/3qV02tm", "Customizing ASP.NET Core"),
+  ("https://amzn.to/30NVeM3", "Entwurfsmuster von Kopf bis Fuß (ger)"),
+  ("https://amzn.to/3vxlZlX", "Framework Design Guidelines"),
+  ("https://amzn.to/3bT6ZHj", "Clean Code: A Handbook of Agile Software Craftsmanship"),
+  ("https://amzn.to/3bR91rq", "Effektives Arbeiten mit Legacy Code. Refactoring und Testen bestehender Software (ger)"),
+  ("https://amzn.to/3rWZDIh", "Why Software Sucks...and What You Can Do about It"),
+  ("https://amzn.to/3bROP8B", "Der Pragmatische Programmierer (ger)"),
+  ("https://amzn.to/3cIqaTe", "The Art Of Unit Testing"),
+  ("https://www.amazon.de/gp/product/B00MEYK0SC/ref=as_li_tl?ie=UTF8&camp=1638&creative=6742&creativeASIN=B00MEYK0SC&linkCode=as2&tag=gutschonline-21&linkId=ZBLKLEPAR2RVWZB2", "Test Driven Development: By Example"),
+];
+
+private static readonly (string, string)[] Social =
+[
+  ("https://twitter.com/sharpcms", "fa-brands fa-twitter"),
+  ("https://mastodon.social/@JuergenGutsch", "fa-brands fa-mastodon"),
+  ("https://www.facebook.com/juergen.gutsch", "fa-brands fa-facebook"),
+  ("https://github.com/JuergenGutsch", "fa-brands fa-github"),
+  ("https://bitbucket.org/JuergenGutsch", "fa-brands fa-bitbucket"),
+  ("https://www.linkedin.com/in/juergengutsch", "fa-brands fa-linkedin"),
+  ("https://www.xing.com/profiles/Juergen_Gutsch2", "fa-brands fa-xing"),
+  ("https://strava.com/athletes/juergengutsch", "fa-brands fa-strava"),
+  ("http://feeds.feedburner.com/jgutsch", "fa-solid fa-rss"),
+];
+}

@@ -1,0 +1,19 @@
+@layout MainLayout
+@inject ISiteData Data
+
+<SectionContent SectionName="head">
+  <title>@Item.Title</title>
+  <meta property="og:title" content="@Item.Title"/>
+</SectionContent>
+
+<article>
+  <header>
+    <h1>@Item.Title</h1>
+  </header>
+  <MarkdownContent Content="@Item.RawMarkdown"/>
+  <footer><ArticleFooter/></footer>
+</article>
+
+@code {
+[Parameter] [EditorRequired] public SitePage Item { get; set; } = default!;
+}

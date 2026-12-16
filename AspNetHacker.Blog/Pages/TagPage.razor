@@ -1,0 +1,21 @@
+@layout MainLayout
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head"><title>@Tag.Text</title></SectionContent>
+
+<h1>@Tag.Text</h1>
+<ul class="postArchive">
+  @foreach (var post in Tag.Items)
+  {
+    <li>
+      <span class="olderpostdate">@post.Date.ToString("dd MMM yyyy")</span>
+      <a class="postlink" href="@Links.To(post)">@post.Title</a>
+    </li>
+  }
+</ul>
+
+<article><footer><ArticleFooter/></footer></article>
+
+@code {
+[Parameter] [EditorRequired] public BlogPostGroups.Tag Tag { get; set; } = default!;
+}

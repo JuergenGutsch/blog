@@ -1,0 +1,15 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head"><title>Tags</title></SectionContent>
+
+<h1>Tags</h1>
+<ul class="postArchive">
+  @foreach (var tag in Data.Posts.Tags.OrderByDescending(t => t.Count).ThenBy(t => t.Text))
+  {
+    <li><a class="postlink" href="@Links.To(tag)">@tag.Text</a> <span class="olderpostdate">(@tag.Count)</span></li>
+  }
+</ul>
+
+<article><footer><ArticleFooter/></footer></article>

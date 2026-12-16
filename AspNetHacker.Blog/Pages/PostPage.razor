@@ -1,0 +1,92 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>@Post.Title</title>
+  <meta property="og:title" content="@Post.Title"/>
+  <meta property="og:url" content="@AbsoluteUrl"/>
+  <meta property="og:image" content="@("https://asp.net-hacker.rocks" + Post.Image)"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:description" content="@Post.Teaser"/>
+  <meta property="og:type" content="article"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="@Post.Title"/>
+  <meta name="twitter:description" content="@Post.Teaser"/>
+  <meta name="twitter:image" content="@("https://asp.net-hacker.rocks" + Post.Image)"/>
+</SectionContent>
+
+<article>
+  <header>
+    <h1>@Post.Title</h1>
+    <p class="postdate">@Post.Author - @Post.Date.ToString("d MMMM, yyyy")</p>
+    @if (Post.Tags.Length > 0)
+    {
+      <p class="tags">
+        @foreach (var tag in Post.Tags)
+        {
+          var group = Data.Posts.Tags.FirstOrDefault(t => t.Text == tag);
+          if (group is not null) { <a href="@Links.To(group)">@tag</a> } else { <span>@tag</span> }
+        }
+      </p>
+    }
+  </header>
+
+  <MarkdownContent Content="@Post.RawMarkdown"/>
+
+  <footer id="articlefooter">
+    <div>
+      <p>
+        If you found any error on this post, feel free to tell me: Add a comment below,
+        <a href="https://github.com/JuergenGutsch/blog/issues" target="_blank">file an issue on GitHub</a> or
+        <a href="https://github.com/JuergenGutsch/blog/edit/develop/AspNetHacker.Blog/Data/Posts/@(Post.Slug).md" target="_blank">edit this page on GitHub and send me a pull request</a>.
+      </p>
+      <p>
+        <strong>Do you like this post?</strong> If yes, please share this post on
+        <a href="https://twitter.com/intent/tweet?url=@Uri.EscapeDataString(AbsoluteUrl)&amp;text=@Uri.EscapeDataString(Post.Title)&amp;via=sharpcms" target="_blank" title="Share on Twitter">Twitter</a>,
+        <a href="https://facebook.com/sharer.php?u=@Uri.EscapeDataString(AbsoluteUrl)&amp;t=@Uri.EscapeDataString(Post.Title)" target="_blank" title="Share on Facebook">Facebook</a>
+        <a href="https://www.reddit.com/submit?url=@Uri.EscapeDataString(AbsoluteUrl)&amp;title=@Uri.EscapeDataString(Post.Title)" target="_blank" title="Share on Reddit">Reddit</a> or just share this
+        <a href="@AbsoluteUrl" class="permalink" rel="bookmark">link</a>. Thanks :)
+      </p>
+    </div>
+    <ArticleFooter/>
+    <div id="page-navigation clear">
+      <div class="left">
+        @if (Older is not null)
+        {
+          <a href="@Links.To(Older)" title="Previous Post: @Older.Title">&larr; @Older.Title</a>
+        }
+      </div>
+      <div class="right">
+        @if (Newer is not null)
+        {
+          <a href="@Links.To(Newer)" title="Next Post: @Newer.Title">@Newer.Title &rarr;</a>
+        }
+      </div>
+      <div class="clear">&nbsp;</div>
+    </div>
+    @if (Post.Comments)
+    {
+      <script src="https://utteranc.es/client.js" repo="juergengutsch/blog" issue-term="title"
+              theme="github-light" crossorigin="anonymous" async></script>
+    }
+  </footer>
+</article>
+
+@code {
+[Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
+
+private string AbsoluteUrl => "https://asp.net-hacker.rocks" + Links.To(Post);
+
+// Data.Posts is ordered newest first.
+private BlogPost? Newer => Neighbour(-1);
+private BlogPost? Older => Neighbour(+1);
+
+private BlogPost? Neighbour(int offset)
+{
+  var posts = Data.Posts.ToList();
+  var index = posts.FindIndex(p => p.Slug == Post.Slug);
+  var target = index + offset;
+  return index >= 0 && target >= 0 && target < posts.Count ? posts[target] : null;
+}
+}
