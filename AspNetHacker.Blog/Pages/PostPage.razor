@@ -20,19 +20,23 @@
   <header>
     <h1>@Post.Title</h1>
     <p class="postdate">@Post.Author - @Post.Date.ToString("d MMMM, yyyy")</p>
-    @if (Post.Tags.Length > 0)
-    {
-      <p class="tags">
-        @foreach (var tag in Post.Tags)
-        {
-          var group = Data.Posts.Tags.FirstOrDefault(t => t.Text == tag);
-          if (group is not null) { <a href="@Links.To(group)">@tag</a> } else { <span>@tag</span> }
-        }
-      </p>
-    }
   </header>
 
   <MarkdownContent Content="@Post.RawMarkdown"/>
+
+  @if (Post.Tags.Length > 0)
+  {
+    <p>
+      <strong>Tags:</strong>&#32;
+      @for (var i = 0; i < Post.Tags.Length; i++)
+      {
+        var tag = Post.Tags[i];
+        var group = Data.Posts.Tags.FirstOrDefault(t => t.Text == tag);
+        if (i > 0) { <text>, </text> }
+        if (group is not null) { <a href="@Links.To(group)">@tag</a> } else { @tag }
+      }
+    </p>
+  }
 
   <footer id="articlefooter">
     <div>
