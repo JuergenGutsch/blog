@@ -48,5 +48,5 @@ node_modules/
 bower_components/
 
 
-# leftover local Pretzel folder (drafts and old bake), delete when no longer needed
-/_source/
+# local drafts and the new-post template (not published)
+/_drafts/

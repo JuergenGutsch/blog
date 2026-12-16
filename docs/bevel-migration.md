@@ -196,7 +196,7 @@ Done on this branch:
 
 **Before releasing to master:** the Azure deployment has no build step for the new project. Pretzel was run by `Shim.csproj` (`AfterBuild`), and `Shim.sln` pointed the website at `_source/_site`. Both are gone. The Kudu test (section 7) has to be done first.
 
-Left over locally, not in git: `_source/_drafts` (git-ignored, one 2030 sample draft) and the old Pretzel bake in `_source/_site`. Delete `_source` when you no longer need them.
+`_source/` is gone. The local, git-ignored `_drafts/` folder (new-post template and work in progress) now lives in the repo root.
 
 ## 9. Definition of done
 

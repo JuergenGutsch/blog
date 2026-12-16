@@ -50,6 +50,7 @@ tags:
 - `date` is required and is part of the URL. The file name is the slug and must be unique.
 - Write `title` and `teaser` as quoted single-line strings. Bevel's YAML reader is strict, and multi-line values break the build.
 - `draft: true` hides a post from Release exports. It is visible in `dotnet run`.
+- `_drafts/` in the repo root is local only (git-ignored). It holds the new-post template (`2030-07-23-draft.md`) and work in progress. Bevel does not read it. To publish, copy the file to `AspNetHacker.Blog/Data/Posts/<slug>.md`, set `date`, and remove `draft: true`.
 - Link to other posts with the plain URL, for example `[text](/2025/07/23/web-api-headers.html)`. There is no `post_url` tag any more.
 - Images go in `wwwroot/img/` and are referenced as `/img/<name>`.
 - Bevel exports into `dist/`, so avoid committing generated HTML.
