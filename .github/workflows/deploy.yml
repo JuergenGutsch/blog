@@ -1,0 +1,49 @@
+name: Deploy blog
+
+# Builds the static site with Bevel and deploys it to the Azure App Service "aspnethacker".
+# A failed build stops here, so the live site keeps serving the previous version.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Export static site
+        working-directory: AspNetHacker.Blog
+        run: dotnet run -c Release --no-launch-profile -- --bevel-build dist
+
+      - name: Check the export
+        working-directory: AspNetHacker.Blog/dist
+        run: |
+          for f in index.html 404.html atom.xml rss.xml sitemap.xml web.config css/style.css; do
+            test -s "$f" || { echo "::error::missing or empty: $f"; exit 1; }
+          done
+          echo "HTML files: $(find . -name '*.html' | wc -l)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: AspNetHacker.Blog/dist
+          retention-days: 14
+
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: aspnethacker
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: AspNetHacker.Blog/dist

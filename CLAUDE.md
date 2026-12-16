@@ -61,4 +61,4 @@ Git-flow style branches. Work happens on `feature/<topic>` branches, which are m
 
 ## Deployment
 
-The site was built on an Azure Windows App Service through Kudu, using a Pretzel post-build step (`Shim.sln`). That step was removed in the Bevel migration. The replacement Kudu configuration, or a GitHub Actions workflow, still has to be put in place and tested before a release (see `docs/bevel-migration.md`, section 7).
+`.github/workflows/deploy.yml` builds the site on every push to `master` (and on manual dispatch) and deploys `AspNetHacker.Blog/dist` to the Azure Windows App Service `aspnethacker` with a publish profile stored in the repo secret `AZURE_WEBAPP_PUBLISH_PROFILE`. A failed build never reaches the deploy step. There is no PR build; run the export command above locally before merging. `wwwroot/web.config` holds the IIS settings (404 page, MIME types). `global.json` pins the SDK. The Azure Deployment Center GitHub sync must stay disabled, otherwise Kudu builds the repo as well. `*.PublishSettings` files are git-ignored; never commit them.
