@@ -4,11 +4,13 @@ author: Jürgen Gutsch
 comments: false
 ---
 
-This Blog uses **Google Analytics** to track the traffic of this web page. I also use **Google Feedburner** to track the RSS feed usage as well. And I use **Utterances and GitHub** to enable page and blog post comments.
+This Blog uses **Google Analytics** to track the traffic of this web page. And I use **Utterances and GitHub** to enable page and blog post comments.
 
-All this third party tools are not directly embedded into the blog, but loaded via JavaScript. Except Feedburner which is an external link to the RSS feed.
+All this third party tools are not directly embedded into the blog, but loaded via JavaScript.
 
-To opt-out don't accept this privacy statement and in case of Feedburner don't use the official feed, but the private one: [http://asp.net-hacker.rocks/atom.xml](http://asp.net-hacker.rocks/atom.xml)
+To opt-out don't accept this privacy statement.
+
+The RSS and Atom feeds of this blog are served directly by this blog and are not tracked by a third party tool: [https://asp.net-hacker.rocks/rss.xml](https://asp.net-hacker.rocks/rss.xml) and [https://asp.net-hacker.rocks/atom.xml](https://asp.net-hacker.rocks/atom.xml). Readers who subscribed through the old address `http://feeds.feedburner.com/jgutsch` are still served by **Google Feedburner**. To opt-out of that, please use one of the feeds above instead.
 
 ## What information is being collected?
 
@@ -20,11 +22,11 @@ I use **Google Analytics** to get more insights about how much readers are visit
 
 And we use **Utterances and GitHub** to give you the chance to drop comments to the blog posts. Utterances asks for the rights to post comments as GitHub issues in your behalf. Utterances doesn't store any credentials since it uses GitHub to authenticate. If you don't want to allow Utterances to post your behalf anymore, you are able to remove Utterances from your GitHub account. Utterances will not store any personal data. Utterances may track you using an IP address or an cookies.
 
-To track the activities on our news feed, we use **Googles Feedburner**, which is also tracking reads and clicks on the feed items. I use this to get insights about the feed usages. I don't care about the individual readers, but about the amount of readers and about the country of origin. 
+Readers who subscribed through the old feed address are served by **Googles Feedburner**, which may track reads and clicks on the feed items. I don't get any statistics from it anymore and I don't care about the individual readers.
 
 ## How is it collected?
 
-Google Analytics, Utterances, GitHub and Googles Feedburner may use Cookies and IP address tracking. GitHub may also collect the readers activities and I collect your comments including your GitHub username in my blog repository.
+Google Analytics, Utterances and GitHub may use Cookies and IP address tracking. The same is possible for Googles Feedburner, but only for readers who still use the old feed address. GitHub may also collect the readers activities and I collect your comments including your GitHub username in my blog repository.
 
 ## Why is it being collected?
 
@@ -53,6 +55,6 @@ The usage of the collected data won't cause the visitors to object or complain.
 
 ## Sources
 
-* Google: [https://www.google.com/policies/privacy/
+* Google: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 * GitHub: [https://help.github.com/articles/github-privacy-statement/](https://help.github.com/articles/github-privacy-statement/)
 * Utterances: [https://utteranc.es/](https://utteranc.es/)
