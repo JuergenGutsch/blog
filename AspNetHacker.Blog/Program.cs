@@ -18,9 +18,8 @@ var app = builder.Build();
 app.UseStaticFiles();
 app.UseStatusCodePagesWithReExecute("/404.html");
 
-// Home: first page at "/", the rest at /page/{PageNumber}.
-app.MapStaticPaged<HomePage>("/page/{PageNumber}", (ISiteData data) => data.Posts,
-    pageSize: 5, mapFirstPageAtRoot: true);
+// Home: the latest 5 posts, then a list of the 10 before them and a link to the archive.
+app.MapStatic<HomePage>("/");
 
 // Posts keep their Pretzel URLs: /2019/01/15/some-slug.html
 app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{Slug}.html", (ISiteData data) => data.Posts);

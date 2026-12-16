@@ -6,14 +6,22 @@
   <title>@Data.Site.Title</title>
   <meta property="og:title" content="@Data.Site.Title"/>
   <meta property="og:description" content="@Data.Site.Description"/>
+  <meta property="og:url" content="https://asp.net-hacker.rocks/"/>
+  <meta property="og:image" content="https://asp.net-hacker.rocks/img/cardlogo-dark.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="@Data.Site.Title"/>
+  <meta name="twitter:description" content="@Data.Site.Description"/>
+  <meta name="twitter:image" content="https://asp.net-hacker.rocks/img/cardlogo-dark.png"/>
 </SectionContent>
 
 <ul class="posts">
-  @foreach (var (post, index) in Page.Items.Select((p, i) => (p, i)))
+  @foreach (var (post, index) in Latest.Select((p, i) => (p, i)))
   {
     <li>
       <div class="idea">
-        @if (index == 0 && Page.PageNumber == 1)
+        @if (index == 0)
         {
           <h1><a href="@Links.To(post)">@post.Title</a></h1>
         }
@@ -28,42 +36,26 @@
   }
 </ul>
 
-@if (Page.PageNumber == 1)
-{
-  <p>&nbsp;</p>
-  <h2>Older posts</h2>
-  <ul class="postArchive">
-    @foreach (var post in Data.Posts.Skip(Page.Items.Count).Take(10))
-    {
-      <li>
-        <span class="olderpostdate">@post.Date.ToString("dd MMM yyyy")</span>
-        <a class="postlink" href="@Links.To(post)">@post.Title</a>
-      </li>
-    }
-  </ul>
-  <p>&nbsp;</p>
-  <h3><a href="@(Links.To<ArchivePage>())">Visit the blog archive to view some more older posts</a></h3>
-}
-
-@if (Page.TotalPages > 1)
-{
-  <p class="pager">
-    @if (Page.PreviousPage is { } previous)
-    {
-      <a rel="prev" href="@(Links.To<HomePage>(new { PageNumber = previous }))">&larr; Newer posts</a>
-    }
-    <span>Page @Page.PageNumber of @Page.TotalPages</span>
-    @if (Page.NextPage is { } next)
-    {
-      <a rel="next" href="@(Links.To<HomePage>(new { PageNumber = next }))">Older posts &rarr;</a>
-    }
-  </p>
-}
+<p>&nbsp;</p>
+<h2>Older posts</h2>
+<ul class="postArchive">
+  @foreach (var post in Data.Posts.Skip(LatestCount).Take(10))
+  {
+    <li>
+      <span class="olderpostdate">@post.Date.ToString("dd MMM yyyy")</span>
+      <a class="postlink" href="@Links.To(post)">@post.Title</a>
+    </li>
+  }
+</ul>
+<p>&nbsp;</p>
+<h3><a href="@(Links.To<ArchivePage>())">Visit the blog archive to view some more older posts</a></h3>
 
 <article>
   <footer><ArticleFooter/></footer>
 </article>
 
 @code {
-[Parameter] [EditorRequired] public BevelPagedResult<BlogPost> Page { get; set; } = default!;
+private const int LatestCount = 5;
+
+private IEnumerable<BlogPost> Latest => Data.Posts.Take(LatestCount);
 }

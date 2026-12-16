@@ -189,7 +189,7 @@ Done on this branch:
 
 - All 190 posts are converted into `AspNetHacker.Blog/Data/Posts` (the converter is removed, and it stays available in git history, commit `7d0ff51`). The static pages are in `Data/Pages`.
 - `css`, `js`, `img`, `fonts`, the favicons and the manifest were moved into `wwwroot` with `git mv`. The prototype missed `fonts/`, so the preview had used a fallback font until this step.
-- The old home page's "Older posts" list is ported.
+- The old home page is ported as it is: 5 latest posts, 10 older titles and an archive link, with no paging. CSS files are byte-identical to the live site. The live IIS did not serve `.woff`/`.woff2` (404, no MIME type), so browsers used the `.ttf` files. `web.config` fixes that.
 - Removed: all Pretzel content and layouts, the Pretzel binaries and DLLs, `Shim.*` (it only ran Pretzel as a post-build step), `bake.bat`, `taste.bat`, `_source/_site/dummy.txt` and `_cert/`.
 - One pre-existing broken link is fixed (`move-libraries-to-net-core` pointed at `/2015/11/17/...` instead of `/2015/11/19/...`).
 - Re-checked on the full site: every post URL exists, 12,575 internal links with 0 broken.

@@ -23,10 +23,14 @@ There are no tests or linters. A successful export is the check: Bevel fails the
 
 - `Data/Posts/*.md` holds the posts, one per file, named by slug. The slug is the file name, and `BlogPost` (`Data/Posts/BlogPost.cs`) defines the front matter fields.
 - `Data/Pages/*.md` holds the static pages (about, privacy, sponsors), served at `/{slug}.html` through the `SitePage` record.
-- `Program.cs` declares all routes (`MapStatic`, `MapStaticPaged`), the RSS/Atom feeds and the sitemap.
+- `Program.cs` declares all routes (`MapStatic`), the RSS/Atom feeds and the sitemap. The home page shows the 5 latest posts, a list of 10 older titles and a link to the archive. There is no paging, like the old site.
 - `Pages/` holds the Razor pages, `Components/` the layouts and shared pieces (`SiteShell` is the full HTML shell with header, footer and scripts).
 - Google Analytics 4 is configured by `analyticsId` in `Data/Site/site.yaml` (empty means no tracking code). It runs in consent mode, so analytics storage is granted only after a visitor accepts in the cookie bar.
 - `wwwroot/` holds the CSS, JS, images, fonts and favicons, copied to the site root as-is.
+
+### Fonts and CSS match the old site
+
+`wwwroot/css/*.css` are byte-identical to the live site. The live IIS had no MIME types for `.woff`/`.woff2`, so browsers fell back to the `.ttf` files. `wwwroot/web.config` now adds them, so the same Open Sans loads as `woff2`.
 
 ### URLs are a compatibility contract
 
