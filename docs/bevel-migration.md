@@ -35,11 +35,11 @@ Status: **proposal for review**. This PR contains only this document. No site co
 
 ## 4. Target architecture
 
-New project in `site/` (final folder name to be decided in review), net10.0, `Microsoft.NET.Sdk.Web`:
+New project in `AspNetHacker.Blog/`, net10.0, `Microsoft.NET.Sdk.Web`:
 
 ```
-site/
-  Site.csproj                # Bevel + Bevel.Markdown + Bevel.Feeds, pinned versions
+AspNetHacker.Blog/
+  AspNetHacker.Blog.csproj                # Bevel + Bevel.Markdown + Bevel.Feeds, pinned versions
   Program.cs                 # AddBevel(...), MapStatic routes, sitemap, robots, feeds
   _Imports.razor
   Data/
@@ -98,11 +98,11 @@ Bevel.Markdown processors add `Html`, `Excerpt`, `ReadingMinutes` and so on. The
 | Sitemap, robots | `/sitemap.xml`, `/robots.txt` | `MapSitemap`, `MapRobots` |
 | 404 | `/404.html` | `MapStatic<NotFoundPage>` |
 
-`OutputStyle` for pages without an extension is decided in the prototype. Old tag URLs (`/tag/<Name>/`) get redirect stubs, or the new tag routes keep that shape if the slugs allow it.
+`OutputStyle` for pages without an extension is decided in the prototype. Old tag URLs (`/tag/<Name>/`) are barely used, so the tag routes follow Bevel conventions and no redirects are needed.
 
 ## 5. Conversion script (one-off, dry-run first)
 
-Location: `tools/convert-posts` (small .NET file-based app or PowerShell). Reads `_source/_posts`, writes to `site/Data/Posts`. It never modifies originals in place until the PR is accepted.
+Location: `tools/convert-posts` (small .NET file-based app or PowerShell). Reads `_source/_posts`, writes to `AspNetHacker.Blog/Data/Posts`. It never modifies originals in place until the PR is accepted.
 
 For each post:
 
@@ -124,15 +124,15 @@ Each step is its own commit, so review is incremental.
 3. **Layouts.** Port `layout`, `layoutpage`, `layouthome`, `page`, `post`, `tagpage` to Razor. Reuse the existing CSS and JS unchanged at first. Port the author footer, sponsor banner, share links and utterances script. Previous/next links are computed from the ordered list.
 4. **Routes and URL parity.** Implement the routes in section 4.2. Produce the URL list of the Pretzel build (`bake.bat`) and diff it against the Bevel output.
 5. **Feeds and sitemap.** RSS, Atom, sitemap and robots. Validate the feeds.
-6. **Tags.** Overview page with counts, per-tag pages, redirects for old tag URLs.
+6. **Tags.** Overview page with counts and per-tag pages, using Bevel conventions.
 7. **Convert all posts.** Run the script and fix the report.
 8. **Static assets.** Move assets into `wwwroot`, and verify favicons, manifest, `ads.txt`.
 9. **Deployment.** See section 7.
-10. **Cutover.** Remove Pretzel (`Pretzel.exe`, the DLLs, `Shim.*`, `bake.bat`, `taste.bat`) and `_source/`'s Pretzel config. Review whether `_cert/` is still needed, as it looks like leftover ACME tooling. Update `CLAUDE.md` and `README.md`.
+10. **Cutover.** Remove Pretzel (`Pretzel.exe`, the DLLs, `Shim.*`, `bake.bat`, `taste.bat`) and `_source/`'s Pretzel config. Delete `_cert/` (confirmed unused). Update `CLAUDE.md` and `README.md`.
 
 ## 7. Deployment
 
-Today: GitHub to Azure Web App, built by Kudu.
+Today: GitHub to an Azure Windows App Service, built by Kudu.
 
 - **Option A (preferred, simple):** keep Kudu. Kudu runs a custom deploy command: `dotnet publish -c Release -p:BevelExportOnPublish=true`, then serves the exported HTML. Requires the .NET 10 SDK on the App Service build image.
 - **Option B (fallback):** a GitHub Actions workflow builds the site with `dotnet run -c Release -- --bevel-build dist --no-launch-profile` and deploys only the static output to the same Azure site.
@@ -146,17 +146,17 @@ Option A is tested first in a throwaway Azure site (R1).
 | R1 | Kudu may not have the .NET 10 SDK, and the docs don't say how `BevelExportOnPublish` behaves on an SDK-only host | Test early on a throwaway site. Use Option B if it fails |
 | R2 | A tokenized `.html` route (`/{Year}/{Month}/{Day}/{Slug}.html`) is not documented | Test in step 2. Fallback: register one file-style route per post from a generated list |
 | R3 | Markdig (Bevel.Markdown) vs MarkdownDeep: tables, fenced code with Prism classes and raw HTML can render differently | Render and compare a sample. Raw HTML passes through by default (`AllowRawHtml = true`) |
-| R4 | Tag slugs change (`C#` becomes `c-sharp`), so old tag URLs break | Redirect stubs or an old-slug map |
+| R4 | Tag slugs change (`C#` becomes `c-sharp`), so old tag URLs break | Accepted. Old tag URLs are barely used |
 | R5 | Bevel is pre-1.0 | Pin versions, keep a fork as an exit |
 | R6 | `Bevel.Feeds` Atom support is unconfirmed (docs not read) | Fall back to `BevelResults.Xml` |
 | R7 | The relative image handling the docs mention only matters for images next to a post. We use root-relative `/img/...` | None needed. Confirm in step 2 |
 
-Open questions for the reviewer:
+Resolved in review:
 
-1. Project folder name: `site/`, `src/` or other?
-2. Keep the old `/tag/<Name>/` URL shape, or add redirects to `/tags/<slug>`?
-3. Is `_cert/` still used by anything?
-4. Which hosting detail should I know (App Service plan, Windows or Linux)?
+1. Project name and folder: `AspNetHacker.Blog`.
+2. Old `/tag/<Name>/` URLs are barely used, so tag routes follow Bevel conventions and no redirects are needed.
+3. `_cert/` is not needed and was never used. It is deleted at cutover.
+4. The Azure site is a Windows App Service. The Kudu SDK check in R1 applies to Windows.
 
 ## 9. Definition of done
 
